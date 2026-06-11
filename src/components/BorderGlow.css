@@ -134,5 +134,7 @@
   flex-direction: column;
   position: relative;
   overflow: auto;
+  border-radius: inherit;
+  height: 100%;
   z-index: 1;
 }

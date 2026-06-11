@@ -31,10 +31,8 @@ export default function Manifesto() {
           <FadeContent duration={800} delay={150} blur>
             <p className="manifesto-text">
               Mergulhamos em psicologia do comportamento, estética visual,
-              narrativa cinematográfica e comunicação de alto impacto —
-              não para montar um portfólio bonito, mas para dominar o território
-              onde as decisões humanas realmente acontecem:{' '}
-              <strong>a percepção.</strong>
+              narrativa cinematográfica e posicionamento premium —
+              não para montar um portfólio comum, mas para traduzir a autoridade técnica de <strong>médicos, cirurgiões-dentistas e clínicas</strong> na percepção de valor dos seus pacientes.
             </p>
           </FadeContent>
         </Reveal>

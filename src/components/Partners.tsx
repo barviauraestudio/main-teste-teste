@@ -1,24 +1,27 @@
 import Reveal from './Reveal'
 import CenterWrapper from './CenterWrapper'
 
-const ALL_PARTNERS = [
-  'Sarah Thiesen',
-  'Monan — Coach Fitness',
-  'Serra — Mat. de Construção',
-  'Savini — Saúde e Bem-Estar',
-  'Villa Del Capo',
-  'Cavalos & Montanhas',
-  'Dr. Bernardo — Cirurgião',
-  'Fruta Fina Orgânicos',
-  'Qu4d Experience',
-  'Dr. Thiago Piva — Clínico',
-  'Calmaria Centro de Saúde',
-  'Parque Mundo Novo',
-  'Buss & Siementcoski',
-  'Rei Cell',
-  'Pousada Vale da Ímbuia',
-  'Lalaio',
+const PARTNERS = [
+  { name: 'Sarah Thiesen', role: 'Produção' },
+  { name: 'Monan', role: 'Coach Fitness' },
+  { name: 'Serra', role: 'Mat. de Construção' },
+  { name: 'Savini', role: 'Saúde e Bem-Estar' },
+  { name: 'Villa Del Capo', role: 'Produção' },
+  { name: 'Cavalos & Montanhas', role: 'Produção' },
+  { name: 'Dr. Bernardo', role: 'Cirurgião' },
+  { name: 'Fruta Fina Orgânicos', role: 'Alimentação' },
+  { name: 'Qu4d Experience', role: 'Produção' },
+  { name: 'Dr. Thiago Piva', role: 'Clínico' },
+  { name: 'Calmaria Centro de Saúde', role: 'Saúde' },
+  { name: 'Parque Mundo Novo', role: 'Turismo' },
+  { name: 'Buss & Siementcoski', role: 'Advocacia' },
+  { name: 'Rei Cell', role: 'Tecnologia' },
+  { name: 'Pousada Vale da Ímbuia', role: 'Hospedagem' },
+  { name: 'Lalaio', role: 'Produção' },
 ]
+
+// Duplicate list to create a seamless infinite loop
+const MARQUEE_ITEMS = [...PARTNERS, ...PARTNERS, ...PARTNERS]
 
 export default function Partners() {
   return (
@@ -26,96 +29,149 @@ export default function Partners() {
       id="parceiros" 
       className="section"
       style={{ 
-        padding: '80px 0 100px',
+        padding: '80px 0 40px',
+        position: 'relative',
+        overflow: 'hidden',
+        width: '100%',
+        minHeight: 'auto'
       }}
     >
       <CenterWrapper>
-        <Reveal className="section-header" style={{ marginBottom: 40 }}>
+        <Reveal className="section-header" style={{ marginBottom: 50 }}>
           <p className="section-eyebrow">PRODUÇÕES E PARCEIROS</p>
-          <h2 className="section-title" style={{ 
-            fontSize: 'clamp(32px, 5.5vw, 52px)', 
-            lineHeight: 1.1,
-            marginBottom: 16 
-          }}>
+          <h2 className="section-title">
             Marcas que <em style={{ color: 'var(--gold)' }}>acreditaram</em>
           </h2>
-        </Reveal>
-
-        <Reveal style={{ marginBottom: 50 }}>
-          <p className="partners-intro" style={{
-            fontSize: 'clamp(15px, 1.8vw, 17px)',
-            maxWidth: '680px',
-            lineHeight: 1.7,
-            color: 'var(--muted)',
-            textAlign: 'center',
-            margin: '0 auto'
-          }}>
-            Ao longo da trajetória, desenvolvemos produções criativas e estratégicas 
-            ao lado de parceiros que acreditam no poder da comunicação bem-feita.
-          </p>
-        </Reveal>
-
-        <Reveal>
-          <div className="partners-grid">
-            {ALL_PARTNERS.map((name, index) => (
-              <div key={index} className="partner-item">
-                <p className="partner-name">{name}</p>
-              </div>
-            ))}
-          </div>
+          <div className="section-rule" />
         </Reveal>
       </CenterWrapper>
 
+      {/* Infinite Horizontal Marquee Container */}
+      <div className="partners-marquee-container">
+        <div className="partners-marquee-track">
+          {MARQUEE_ITEMS.map((partner, index) => (
+            <div key={index} className="partner-marquee-card">
+              <span className="partner-tag">Barví Parceiro</span>
+              <h3 className="partner-card-name">{partner.name}</h3>
+              <p className="partner-card-role">{partner.role}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <style dangerouslySetInnerHTML={{
         __html: `
-          .partners-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 12px 40px;
-            max-width: 1100px;
-            margin: 0 auto;
+
+          .partners-marquee-container {
+            position: relative;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            margin-right: calc(-50vw + 50%);
+            overflow: hidden;
+            padding: 24px 0;
+            cursor: grab;
           }
 
-          .partner-item {
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(201, 169, 110, 0.08);
+          .partners-marquee-container:active {
+            cursor: grabbing;
           }
 
-          .partner-name {
+          .partners-marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 20px;
+            animation: infiniteScroll 45s linear infinite;
+          }
+
+          .partners-marquee-container:hover .partners-marquee-track {
+            animation-play-state: paused;
+          }
+
+          .partner-marquee-card {
+            width: 250px;
+            height: 110px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(10, 3, 5, 0.45);
+            backdrop-filter: blur(20px) saturate(1.8);
+            -webkit-backdrop-filter: blur(20px) saturate(1.8);
+            border: 1px solid rgba(201, 169, 110, 0.13);
+            border-radius: 16px;
+            box-shadow: 
+              inset 0 1px 0 rgba(255,255,255,0.06),
+              0 10px 30px rgba(0,0,0,0.4);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: none;
+            position: relative;
+          }
+
+          .partner-marquee-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: rgba(201, 169, 110, 0.38);
+            box-shadow: 
+              inset 0 1px 0 rgba(255,255,255,0.1),
+              0 15px 35px rgba(139, 0, 0, 0.15),
+              0 4px 15px rgba(0,0,0,0.5);
+            background: rgba(18, 5, 9, 0.65);
+          }
+
+          .partner-tag {
+            font-family: var(--FB);
+            font-size: 8px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--golddm);
+            margin-bottom: 6px;
+          }
+
+          .partner-card-name {
             font-family: var(--FD);
-            font-size: clamp(15px, 1.6vw, 16.5px);
+            font-size: 19px;
+            font-style: italic;
             font-weight: 300;
-            letter-spacing: 0.015em;
             color: var(--white);
-            margin: 0;
+            line-height: 1.25;
+            margin-bottom: 4px;
+            transition: color 0.3s;
           }
 
-          /* Hover apenas em telas maiores */
-          @media (hover: hover) {
-            .partner-item:hover {
-              transform: translateX(6px);
-              border-bottom-color: rgba(201, 169, 110, 0.3);
+          .partner-marquee-card:hover .partner-card-name {
+            color: var(--goldlt);
+          }
+
+          .partner-card-role {
+            font-family: var(--FB);
+            font-size: 11px;
+            color: rgba(242, 237, 230, 0.45);
+            font-weight: 300;
+          }
+
+          @keyframes infiniteScroll {
+            0% {
+              transform: translate3d(0, 0, 0);
             }
-            .partner-item:hover .partner-name {
-              color: var(--gold);
+            100% {
+              /* Move exactly 1/3 of the duplicated container for loop symmetry */
+              transform: translate3d(calc(-100% / 3), 0, 0);
             }
           }
 
-          /* Mobile - Muito mais compacto */
           @media (max-width: 640px) {
-            .partners-grid {
-              grid-template-columns: 1fr;
-              gap: 8px 0;
+            .partner-marquee-card {
+              width: 220px;
+              height: 100px;
+              padding: 16px 18px;
             }
-            
-            .partner-item {
-              padding: 4px 0;
-              border-bottom: 1px solid rgba(201, 169, 110, 0.06);
+            .partner-card-name {
+              font-size: 17px;
             }
-
-            .section {
-              padding-top: 70px !important;
-              padding-bottom: 90px !important;
+            .partner-card-role {
+              font-size: 10px;
+            }
+            .partners-marquee-track {
+              animation-duration: 35s; /* Slightly faster on small screens */
             }
           }
         `

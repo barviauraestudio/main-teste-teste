@@ -18,6 +18,7 @@ interface SoftAuroraProps {
   colorSpeed?: number;
   enableMouseInteraction?: boolean;
   mouseInfluence?: number;
+  visible?: boolean;
 }
 
 function hexToVec3(hex: string): [number, number, number] {
@@ -180,9 +181,15 @@ export default function SoftAurora({
   layerOffset = 0,
   colorSpeed = 1.0,
   enableMouseInteraction = true,
-  mouseInfluence = 0.25
+  mouseInfluence = 0.25,
+  visible = true
 }: SoftAuroraProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const visibleRef = useRef(visible);
+
+  useEffect(() => {
+    visibleRef.current = visible;
+  }, [visible]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -255,6 +262,7 @@ export default function SoftAurora({
 
     function update(time: number) {
       animationFrameId = requestAnimationFrame(update);
+      if (!visibleRef.current) return;
       program.uniforms.uTime.value = time * 0.001;
 
       if (enableMouseInteraction) {
@@ -283,5 +291,15 @@ export default function SoftAurora({
     };
   }, [speed, scale, brightness, color1, color2, noiseFrequency, noiseAmplitude, bandHeight, bandSpread, octaveDecay, layerOffset, colorSpeed, enableMouseInteraction, mouseInfluence]);
 
-  return <div ref={containerRef} className="soft-aurora-container" />;
+  return (
+    <div
+      ref={containerRef}
+      className="soft-aurora-container"
+      style={{
+        opacity: visible ? 1 : 0,
+        pointerEvents: visible ? 'auto' : 'none',
+        transition: 'opacity 0.8s ease',
+      }}
+    />
+  );
 }

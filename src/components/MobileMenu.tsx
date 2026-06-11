@@ -8,7 +8,9 @@ export default function MobileMenu({ open, onClose }: Props) {
     <div className={`mobile-menu${open ? ' open' : ''}`}>
       <a href="#quem-somos" onClick={onClose}>Quem Somos</a>
       <a href="#pilares" onClick={onClose}>Pilares</a>
+      <a href="#consultorios" onClick={onClose}>Direção de Imagem</a>
       <a href="#psicologia" onClick={onClose}>Psicologia</a>
+      <a href="#instagram" onClick={onClose}>Instagram</a>
       <a href="#parceiros" onClick={onClose}>Parceiros</a>
       <div className="mobile-menu-line" />
       <a href="#cta" onClick={onClose}>Contato</a>

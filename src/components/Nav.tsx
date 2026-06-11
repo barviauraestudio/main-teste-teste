@@ -116,7 +116,9 @@ export default function Nav({ menuOpen, onToggle }: Props) {
         <ul className="nav-links">
           <li><a href="#quem-somos">Quem Somos</a></li>
           <li><a href="#pilares">Pilares</a></li>
+          <li><a href="#consultorios">Direção de Imagem</a></li>
           <li><a href="#psicologia">Psicologia</a></li>
+          <li><a href="#instagram">Instagram</a></li>
           <li><a href="#parceiros">Parceiros</a></li>
           <li><a href="#cta">Contato</a></li>
           <li>

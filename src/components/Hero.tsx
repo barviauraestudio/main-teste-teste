@@ -90,9 +90,18 @@ export default function Hero() {
         </FadeContent>
 
         <FadeContent duration={900} delay={800} blur threshold={0.01}>
-          <p className="hero-tagline">
-            Não prestamos serviço. Você compra Barví.<br />
-            Não somos agência. Somos atmosfera.
+          <p className="hero-tagline" style={{
+            fontFamily: 'var(--FB)',
+            fontSize: '13.5px',
+            letterSpacing: '0.32em',
+            textTransform: 'uppercase',
+            color: 'var(--gold)',
+            lineHeight: 1.82,
+            maxWidth: '640px',
+            margin: '0 auto 56px',
+            fontWeight: 400
+          }}>
+            Marketing Médico e Odontológico
           </p>
         </FadeContent>
 

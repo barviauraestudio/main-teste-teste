@@ -60,7 +60,7 @@ export default function Psychology() {
                 <FadeContent key={i} duration={600} delay={i * 100} blur className="h-full">
                   <BorderGlow
                     className="psych-state h-full"
-                    backgroundColor="rgba(8,2,5,0.6)"
+                    backgroundColor="var(--glow-card-bg, rgba(8,2,5,0.6))"
                     borderRadius={12}
                     glowColor="36 65 65"
                     colors={['#C9A96E', '#8B0000', '#A8883A']}
@@ -82,7 +82,7 @@ export default function Psychology() {
           </Reveal>
         </div>
 
-        <div className="psych-layout" style={{ marginTop: 80 }}>
+        <div className="psych-layout psych-diff-grid" style={{ marginTop: 80 }}>
           <Reveal>
             <FadeContent duration={800} blur>
               <p className="section-eyebrow" style={{ marginBottom: 28 }}>Nossa Diferença</p>
@@ -101,6 +101,36 @@ export default function Psychology() {
             </FadeContent>
           </Reveal>
 
+          <Reveal delay={2} className="h-full">
+            <FadeContent duration={800} delay={100} blur className="h-full">
+              <BorderGlow
+                className="h-full w-full overflow-hidden"
+                backgroundColor="var(--glow-card-bg, rgba(10,3,5,0.4))"
+                borderRadius={16}
+                glowColor="36 65 65"
+                colors={['#C9A96E', '#8B0000', '#A8883A']}
+                glowIntensity={0.75}
+                glowRadius={32}
+                edgeSensitivity={30}
+                coneSpread={22}
+                fillOpacity={0.15}
+              >
+                <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 'inherit', overflow: 'hidden' }}>
+                  <img 
+                    src="/diferenca.jpg" 
+                    alt="Rigor Clínico e Nossa Diferença" 
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, transition: 'transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)' }}
+                    className="hover:scale-[1.04] transition-transform duration-700"
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(10, 3, 5, 0.85) 0%, rgba(10, 3, 5, 0.1) 60%, transparent 100%)', pointerEvents: 'none' }} />
+                  <div style={{ position: 'absolute', bottom: 24, left: 24, right: 24, textAlign: 'left' }}>
+                    <p style={{ fontFamily: 'var(--FB)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: 4 }}>Rigor Clínico</p>
+                    <p style={{ fontFamily: 'var(--FD)', fontStyle: 'italic', fontSize: 18, color: '#F2EDE6', fontWeight: 300, margin: 0 }}>"A excelência está nos detalhes invisíveis."</p>
+                  </div>
+                </div>
+              </BorderGlow>
+            </FadeContent>
+          </Reveal>
         </div>
       </CenterWrapper>
     </section>
